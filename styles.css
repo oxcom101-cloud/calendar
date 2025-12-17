@@ -1,0 +1,90 @@
+
+:root{
+	--bg: #0f172a;
+	--panel: linear-gradient(180deg,#0b1220 0%, #0f172a 100%);
+	--card:#0b1226;
+	--accent-1:#ff7a7a;
+	--accent-2:#ffd57a;
+	--accent-3:#7af5ff;
+	--accent-4:#8b7aff;
+	--muted:#9aa4b2;
+	--glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,'Noto Sans KR',sans-serif;background:var(--bg);margin:0;color:#e6eef6;min-height:100vh}
+.container{max-width:980px;margin:28px auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+header h1{margin:0;font-size:1.6rem;background:linear-gradient(90deg,var(--accent-3),var(--accent-4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.toolbar input{flex:1;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);color:var(--muted);outline:none;transition:box-shadow .18s}
+.toolbar input:focus{box-shadow:0 4px 18px rgba(124,58,237,0.16);color:#e6eef6}
+.toolbar button{background:linear-gradient(90deg,var(--accent-1),#ffb27a);color:#081126;border:none;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,0.35);transition:transform .12s}
+.toolbar button:hover{transform:translateY(-2px)}
+
+.editor{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.6);margin-bottom:16px;border:1px solid rgba(255,255,255,0.03)}
+.editor.hidden{display:none}
+.editor input,.editor textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);margin-bottom:10px;resize:vertical}
+.editor-actions{display:flex;gap:8px;justify-content:flex-end}
+.editor-actions button{padding:9px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+.editor-actions #saveBtn{background:linear-gradient(90deg,var(--accent-4),var(--accent-3));color:#071028}
+.editor-actions #cancelBtn{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+.notes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.note{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:12px;position:relative;min-height:96px;border-left:6px solid rgba(255,255,255,0.03);transition:transform .12s,box-shadow .12s}
+.note:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+.note h3{margin:0 0 8px;font-size:1.02rem;color:#f4f8ff}
+.note p{margin:0;color:var(--muted);font-size:0.95rem;max-height:56px;overflow:hidden}
+.note .meta{font-size:0.75rem;color:var(--muted);margin-top:10px}
+.note .actions{position:absolute;top:10px;right:10px;display:flex;gap:8px}
+.note .actions button{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:6px 8px;border-radius:8px;cursor:pointer;color:var(--muted);font-size:0.85rem}
+
+/* color accents for variety */
+.note:nth-child(4n+1){border-left-color:var(--accent-1)}
+.note:nth-child(4n+2){border-left-color:var(--accent-2)}
+.note:nth-child(4n+3){border-left-color:var(--accent-3)}
+.note:nth-child(4n+4){border-left-color:var(--accent-4)}
+
+@media (max-width:680px){
+	.notes{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+	.container{padding:14px}
+}
+
+/* Mobile refinements for TODO card */
+@media (max-width:520px){
+	.todo-card{max-width:calc(100% - 24px);margin:12px;padding:18px}
+	.todo-card h1{font-size:22px}
+	.input-row{gap:8px}
+	.input-row input{padding:12px;border-radius:10px;font-size:15px}
+	.input-row .add{width:48px;height:48px;border-radius:12px;font-size:26px}
+	.todo-item{padding:14px;border-radius:10px;align-items:center}
+	.todo-item .check{width:32px;height:32px;border-radius:8px;font-size:16px}
+	.todo-item .text{font-size:15px}
+	.footer-actions .clear{width:100%;padding:14px}
+}
+
+@media (max-width:380px){
+	.todo-card h1{font-size:20px}
+	.input-row input{font-size:14px;padding:10px}
+	.input-row .add{width:44px;height:44px;font-size:22px}
+}
+
+/* --- TODO layout (image style) --- */
+.todo-card{max-width:420px;margin:24px auto;padding:26px;border-radius:12px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,0.08);text-align:center}
+.todo-card h1{font-size:28px;margin:0 0 16px;color:#333;font-weight:800}
+.input-row{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.input-row input{flex:1;padding:12px 14px;border:2px solid #eceff6;border-radius:10px;font-size:14px;color:#333}
+.input-row .add{width:44px;height:44px;border-radius:8px;background:#6b46ff;color:#fff;border:none;font-size:22px;cursor:pointer}
+.todo-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.todo-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;border:2px solid #3846f2;background:linear-gradient(180deg,#fff,#fbfbff);justify-content:space-between}
+.todo-item .left{display:flex;align-items:center;gap:12px;flex:1}
+.todo-item .check{width:26px;height:26px;border-radius:6px;border:2px solid rgba(56,70,242,0.12);display:flex;align-items:center;justify-content:center;color:#3846f2;font-weight:700;cursor:pointer}
+.todo-item .text{flex:1;text-align:left;color:#222}
+.todo-item .trash{background:#ffefef;border-radius:6px;border:none;padding:6px 8px;color:#d33;cursor:pointer}
+.footer-actions{margin-top:18px}
+.footer-actions .clear{background:#ff4b4b;color:#fff;border:none;padding:12px 28px;border-radius:8px;cursor:pointer;font-weight:700}
+
+@media (max-width:480px){
+	.todo-card{margin:16px;padding:18px}
+	.input-row .add{width:40px;height:40px}
+}
+
